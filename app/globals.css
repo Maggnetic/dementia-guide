@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #14203c;
-  --sign: #ffd23f;
+  --ink: #1f1a24;
+  /* Plum: red enough to stay clear when older eyes dull blue and green. */
+  --plum: #4b1244;
+  --plum-tint: #f7eff5;
+  --yellow: #ffd84d;
   --paper: #ffffff;
-  --panel: #eef2f8;
-  --link: #0b3f9c;
+  --link: #86104f;
+  --visited: #4a4657;
+  --line: #8b7c88;
   color-scheme: light;
 }
 
 @theme inline {
-  /* Andika is made for people who find reading hard: 1, l and I all look
-     different, and the 0 in phone numbers has no line through it. */
-  --font-sans: "Andika", Verdana, sans-serif;
+  /* In Noto Sans 1, l and I all look different, and the 0 in phone numbers has
+     no line through it. */
+  --font-sans: "Noto Sans", Verdana, sans-serif;
 }
 
 @layer base {
@@ -30,7 +34,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    line-height: 1.55;
+    line-height: 1.6;
     overflow-wrap: break-word;
   }
   h1,
@@ -43,25 +47,39 @@
   a {
     color: var(--link);
     text-decoration: underline;
-    text-decoration-thickness: 0.1em;
-    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+  }
+  a:visited {
+    color: var(--visited);
   }
   a:hover {
-    text-decoration-thickness: 0.2em;
+    text-decoration-thickness: 0.18em;
   }
   a[href^="tel:"] {
     font-weight: 700;
     white-space: nowrap;
   }
+  a[href^="tel:"]:visited {
+    color: var(--link);
+  }
   a[href^="mailto:"] {
     overflow-wrap: anywhere;
   }
+  /* Two rings, so one of them shows on any background. */
   :focus-visible {
     outline: 4px solid var(--ink);
-    outline-offset: 3px;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--yellow);
   }
   main:focus {
     outline: none;
+    box-shadow: none;
+  }
+  /* After a jump down the page, marks the place it landed. */
+  :target:is(h2, h3, h4) {
+    background: var(--yellow);
+    box-shadow: 0 0 0 0.4rem var(--yellow);
   }
 }
 
@@ -70,7 +88,7 @@
     width: 100%;
     max-width: 52rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: min(1rem, 5vw);
   }
 
   .skip-link {
@@ -86,38 +104,70 @@
   }
 
   /* Header and footer */
-  .site-name {
-    color: var(--ink);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
-    padding-block: 0.4rem;
-  }
-  .site-nav {
-    background: var(--panel);
-  }
+  .site-header,
   .site-footer {
-    background: var(--ink);
+    background: var(--plum);
     color: var(--paper);
   }
-  .site-nav a,
+  .site-header a,
   .site-footer a {
     color: inherit;
-    display: inline-block;
     font-weight: 700;
+  }
+  .site-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1rem;
+  }
+  .site-name {
+    font-size: min(1.25rem, 8vw);
+    line-height: 1.25;
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .site-nav a {
+    border: 2px solid var(--paper);
+    border-bottom: 0;
+    border-radius: 0.3rem 0.3rem 0 0;
+    padding: 0.5rem min(1rem, 4vw);
+  }
+  /* The tab for this page joins on to the page. */
+  .site-nav a[aria-current] {
+    background: var(--paper);
+    color: var(--plum);
+    text-decoration: none;
+  }
+  .site-footer a {
+    display: inline-block;
     padding-block: 0.6rem;
   }
-  .site-footer :focus-visible {
-    outline-color: var(--sign);
-  }
 
+  .text-size {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+  @media (max-width: 40rem) {
+    #text-size-label {
+      flex-basis: 100%;
+    }
+  }
   .size-button,
   .button {
-    border: 2px solid var(--ink);
+    border: 2px solid var(--plum);
     border-radius: 0.3rem;
     background: var(--paper);
-    color: var(--ink);
+    color: var(--plum);
     cursor: pointer;
     font-weight: 700;
     line-height: 1.25;
@@ -126,8 +176,9 @@
     min-height: 2.4rem;
     padding: 0.2rem 0.6rem;
   }
-  .size-button[aria-pressed="true"] {
-    background: var(--ink);
+  .size-button[aria-pressed="true"],
+  .button-main {
+    background: var(--plum);
     color: var(--paper);
   }
   .button {
@@ -141,104 +192,102 @@
   .size-button:hover {
     text-decoration: underline;
   }
-  .button-main {
-    background: var(--ink);
-    color: var(--paper);
-  }
 
   /* Titles */
-  .home-title {
-    font-size: min(clamp(1.6rem, 1.1rem + 2.6vw, 2.6rem), 11vw);
+  .page-title {
+    color: var(--plum);
+    font-size: min(clamp(1.7rem, 1.1rem + 2.6vw, 2.6rem), 10.5vw);
     font-weight: 700;
     line-height: 1.2;
   }
   .section-title {
-    font-size: 1.4rem;
+    font-size: min(1.5rem, 10vw);
     font-weight: 700;
     margin-bottom: 1rem;
   }
   .lead {
-    font-size: 1.15rem;
-    margin-block: 1.25rem 2rem;
+    font-size: min(1.2rem, 9vw);
+    line-height: 1.5;
+    margin-block: 0.75rem 2rem;
+    max-width: 38rem;
+  }
+  .breadcrumb {
+    margin-bottom: 0.75rem;
+  }
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .breadcrumb li {
+    padding-block: 0.4rem;
+  }
+  .breadcrumb li + li::before {
+    content: "›" / "";
+    font-weight: 700;
+    padding-inline: 0.5rem;
+  }
+  .breadcrumb a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
   }
 
-  /* Front doors: the one loud thing on the page */
-  .sign {
-    display: flex;
-    /* When large text leaves no room beside the door, the words go above it,
-       so the door still stands on the pavement. */
-    flex-wrap: wrap-reverse;
-    align-items: end;
-    column-gap: min(1.25rem, 4vw);
-    color: var(--ink);
+  /* Home page */
+  .start {
+    background: var(--yellow);
+    margin-top: 1.75rem;
+    padding: min(1.5rem, 5vw);
   }
-  .door {
-    flex: none;
-    width: min(5.25rem, 24vw);
-    height: auto;
+  .start .section-title {
+    margin-bottom: 0.4rem;
   }
-  .sign-words {
-    align-self: center;
-    flex: 1 1 6.5rem;
-    min-width: 0;
-    padding-block: 0.75rem;
-  }
-  .sign-title {
-    display: block;
-    font-size: min(1.4rem, 11vw);
+  .start-steps {
     font-weight: 700;
-    line-height: 1.25;
+    list-style: decimal;
+    margin-block: 1rem 1.25rem;
+    padding-left: 1.5rem;
   }
-  .sign-link {
-    height: 100%;
+  .start-steps li + li {
+    margin-top: 0.4rem;
+  }
+
+  /* Lists of pages, set out like the contents page of a book */
+  .topic-list {
+    border-bottom: 2px solid var(--line);
+  }
+  .topic-link {
+    border-top: 2px solid var(--line);
+    color: var(--ink);
+    display: grid;
+    gap: 0.15rem 2rem;
+    padding-block: 1.1rem;
     text-decoration: none;
   }
-  .sign-link .sign-title {
+  .topic-link:visited {
+    color: var(--ink);
+  }
+  .topic-title {
+    color: var(--link);
+    font-size: min(1.4rem, 9.5vw);
+    font-weight: 700;
+    line-height: 1.3;
     text-decoration: underline;
     text-decoration-thickness: 0.09em;
   }
-  .sign-link:hover .sign-title {
+  .topic-link:visited .topic-title {
+    color: var(--visited);
+  }
+  .topic-link:hover {
+    background: var(--plum-tint);
+  }
+  .topic-link:hover .topic-title {
     text-decoration-thickness: 0.18em;
   }
-
-  /* The doors stand on a pavement that runs the width of the street. */
-  .street {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    row-gap: 1.75rem;
-    margin-bottom: 2rem;
-  }
-  .street > * {
-    border-bottom: 5px solid var(--ink);
-    padding-right: min(1rem, 2vw);
-  }
-
-  .start {
-    background: var(--sign);
-    margin-top: 2rem;
-    padding: min(1.25rem, 5vw) min(1.5rem, 5vw) 0;
-    border-bottom: 5px solid var(--ink);
-  }
-
-  /* The top of a page: a wall painted to match its door, edge to edge. */
-  .sign-heading {
-    background: var(--paint);
-    box-shadow: 0 0 0 100vmax var(--paint);
-    clip-path: inset(0 -100vmax);
-    color: var(--paint-text);
-    margin-top: -2rem;
-    margin-bottom: 2rem;
-    padding-top: 1.5rem;
-  }
-  .sign-heading .door {
-    width: min(6.5rem, 24vw);
-  }
-  .sign-heading .sign-title {
-    font-size: min(clamp(1.5rem, 1.1rem + 2vw, 2.25rem), 11vw);
-  }
-  .sign-heading p {
-    font-size: 1.1rem;
-    margin-top: 0.25rem;
+  @media (min-width: 60rem) {
+    .topic-link {
+      align-items: baseline;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
   }
 
   /* Phone numbers */
@@ -248,29 +297,30 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   }
   .call-panel {
-    background: var(--panel);
+    background: var(--plum-tint);
     container-type: inline-size;
     padding: min(1.25rem, 5vw);
+  }
+  .call-panel li + li {
+    margin-top: 0.35rem;
   }
   .call-name {
     font-size: min(1.25rem, 8vw);
     font-weight: 700;
     line-height: 1.25;
   }
-  .call-number {
-    background: var(--ink);
+  .call-number,
+  .call-number:visited {
+    background: var(--plum);
     border-radius: 0.3rem;
     color: var(--paper);
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     /* Never wider than the narrowest phone, even at the largest text size. */
-    font-size: min(1.6rem, 7.5vw);
+    font-size: min(1.6rem, 7.2vw);
     line-height: 1.4;
     padding: 0.4rem min(1rem, 3vw);
-  }
-  .call-panel li + li {
-    margin-top: 0.35rem;
   }
   .call-icon {
     display: none;
@@ -289,13 +339,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--line);
     padding-block: 1rem;
   }
 
   /* Topic pages */
   .on-this-page {
-    background: var(--panel);
+    background: var(--plum-tint);
     max-width: 38rem;
     padding: 1rem 1.25rem;
     margin-bottom: 2.5rem;
@@ -313,12 +363,13 @@
   .prose > * + * {
     margin-top: 1rem;
   }
-  .prose h2 {
-    border-top: 3px solid var(--ink);
-    font-size: 1.5rem;
+  .prose h2,
+  .group-name {
+    font-size: min(1.5rem, 10vw);
     font-weight: 700;
-    margin-top: 3rem;
-    padding-top: 1.25rem;
+  }
+  .prose h2 {
+    margin-top: 3.5rem;
   }
   .prose > h2:first-child {
     margin-top: 0;
@@ -340,11 +391,13 @@
     margin-top: 0.7rem;
   }
 
-  /* Numbered like the houses in a street. */
   .step {
-    border-top: 3px solid var(--ink);
+    border-top: 2px solid var(--line);
     max-width: 38rem;
     padding-top: 1.25rem;
+  }
+  .step:last-child {
+    margin-bottom: 3.5rem;
   }
   .step-top {
     display: flex;
@@ -353,8 +406,7 @@
     gap: 0.5rem 0.9rem;
   }
   .step-number {
-    background: var(--sign);
-    border: 3px solid var(--ink);
+    background: var(--yellow);
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -367,11 +419,8 @@
   }
   .step-title {
     flex: 1 1 6rem;
-    font-size: min(1.4rem, 11vw);
+    font-size: min(1.4rem, 10vw);
     font-weight: 700;
-  }
-  .step:last-child {
-    margin-bottom: 3rem;
   }
   .step-tick {
     cursor: pointer;
@@ -394,8 +443,8 @@
     height: 1.9rem;
   }
   .step-tick input:checked {
-    background-color: var(--sign);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 11 5 5 9-12' fill='none' stroke='%2314203c' stroke-width='3.5'/%3E%3C/svg%3E");
+    background-color: var(--yellow);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 11 5 5 9-12' fill='none' stroke='%231f1a24' stroke-width='3.5'/%3E%3C/svg%3E");
   }
   @media (forced-colors: active) {
     .step-tick input {
@@ -404,39 +453,17 @@
   }
 
   /* Local groups */
-  .area-list {
-    max-width: 38rem;
-    border-bottom: 2px solid var(--ink);
-  }
-  .area-link {
-    border-top: 2px solid var(--ink);
-    display: grid;
-    padding-block: 0.9rem;
-    text-decoration: none;
-  }
-  .area-name,
-  .group-name {
-    font-size: min(1.3rem, 9vw);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .area-name {
-    text-decoration: underline;
-    text-decoration-thickness: 0.09em;
-  }
-  .area-link:hover {
-    background: var(--panel);
-  }
   .group {
-    border-top: 3px solid var(--ink);
-    padding-block: 1.25rem;
+    border-top: 2px solid var(--line);
+    container-type: inline-size;
     max-width: 38rem;
+    padding-block: 1.5rem;
   }
   .group > * + * {
     margin-top: 0.75rem;
   }
-  .group {
-    container-type: inline-size;
+  .group dt {
+    font-weight: 700;
   }
   .group dd + dt {
     margin-top: 0.5rem;
@@ -452,16 +479,15 @@
       margin-top: 0;
     }
   }
-  .group dt {
-    font-weight: 700;
-  }
 
   .page-end {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     margin-top: 4rem;
-    max-width: 38rem;
+  }
+  .page-end .topic-list {
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -481,24 +507,23 @@
   .needs-script,
   .on-this-page,
   .page-end nav,
+  .breadcrumb,
   .skip-link {
     display: none !important;
   }
+  .site-header,
   .site-footer,
-  .call-panel {
-    background: none;
-    color: inherit;
-    border: 2px solid;
-  }
-  .sign-heading,
+  .call-panel,
   .call-number {
     background: none;
-    box-shadow: none;
     color: inherit;
   }
-  .sign-heading {
-    border-bottom: 5px solid;
-    margin-top: 0;
+  .site-footer,
+  .call-panel {
+    border: 2px solid;
+  }
+  .call-number {
+    padding-inline: 0;
   }
   .group,
   .step,

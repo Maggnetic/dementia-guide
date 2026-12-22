@@ -1,14 +1,15 @@
+import Link from "next/link";
 import { CallPanel } from "@/components/call-panel";
-import { SignLink } from "@/components/sign";
+import { TopicLink } from "@/components/topic-link";
 import { getPage } from "@/lib/content";
-import { keyPhones, topicSlugs } from "@/lib/site";
+import { firstSteps, keyPhones, topicSlugs } from "@/lib/site";
 
 export default function HomePage() {
   const [first, ...topics] = topicSlugs.map(getPage);
 
   return (
     <>
-      <h1 className="home-title">
+      <h1 className="page-title">
         Help for people living with dementia, and their carers, in Warwickshire
       </h1>
 
@@ -16,12 +17,15 @@ export default function HomePage() {
         <h2 id="start" className="section-title">
           Just had a diagnosis? Start here
         </h2>
-        <SignLink
-          href={`/${first.slug}`}
-          icon={first.icon}
-          title={first.title}
-          description={first.description}
-        />
+        <p>{first.description}</p>
+        <ol className="start-steps">
+          {firstSteps.map((step) => (
+            <li key={step.id}>{step.title}</li>
+          ))}
+        </ol>
+        <Link href={`/${first.slug}`} className="button button-main">
+          {first.title}
+        </Link>
       </section>
 
       <section aria-labelledby="talk" className="mt-12">
@@ -39,12 +43,11 @@ export default function HomePage() {
         <h2 id="topics" className="section-title">
           Choose a topic
         </h2>
-        <ul role="list" className="street">
+        <ul role="list" className="topic-list">
           {topics.map((topic) => (
             <li key={topic.slug}>
-              <SignLink
+              <TopicLink
                 href={`/${topic.slug}`}
-                icon={topic.icon}
                 title={topic.title}
                 description={topic.description}
               />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
-import { SignLink } from "@/components/sign";
+import { TopicLink } from "@/components/topic-link";
 import { getPage } from "@/lib/content";
 import { lastChecked, topicSlugs } from "@/lib/site";
 
@@ -16,10 +16,9 @@ export function PageEnd({ slug }: { slug: string }) {
         {next && (
           <>
             <h2 className="section-title">Next topic</h2>
-            <div className="street">
-              <SignLink
+            <div className="topic-list">
+              <TopicLink
                 href={`/${next.slug}`}
-                icon={next.icon}
                 title={next.title}
                 description={next.description}
               />
@@ -30,6 +29,9 @@ export function PageEnd({ slug }: { slug: string }) {
           <Link href="/" className="button button-main">
             See all topics
           </Link>
+          <a href="#main" className="button">
+            Back to the top
+          </a>
           <PrintButton />
         </div>
       </nav>

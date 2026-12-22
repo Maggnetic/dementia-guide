@@ -7,7 +7,6 @@ export type Page = {
   slug: string;
   title: string;
   description: string;
-  icon: string;
   body: string;
 };
 
@@ -25,14 +24,13 @@ export function getPage(slug: string): Page {
       slug,
       title: "Local groups",
       description: "Cafés, choirs, day clubs and carers’ groups near you.",
-      icon: "groups",
       body: "",
     };
   }
   const { data, content } = matter(
     fs.readFileSync(path.join(contentDir, `${slug}.md`), "utf8"),
   );
-  for (const field of ["title", "description", "icon"]) {
+  for (const field of ["title", "description"]) {
     if (typeof data[field] !== "string") {
       throw new Error(`content/${slug}.md needs a "${field}" line at the top`);
     }
@@ -41,7 +39,6 @@ export function getPage(slug: string): Page {
     slug,
     title: data.title,
     description: data.description,
-    icon: data.icon,
     body: content,
   };
 }

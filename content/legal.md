@@ -1,7 +1,6 @@
 ---
 title: Legal matters
 description: Making a will, and giving someone you trust the power to make decisions.
-icon: legal
 ---
 
 **Do both of these while the person with dementia can still understand and make the decision.** The sooner the better.

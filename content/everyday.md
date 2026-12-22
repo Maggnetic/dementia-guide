@@ -1,7 +1,6 @@
 ---
 title: Everyday living
 description: Changes to the home, meals, bus passes, Blue Badges and the cost of living.
-icon: home
 ---
 
 ## Changes to the home

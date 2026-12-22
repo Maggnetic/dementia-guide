@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CallPanel } from "@/components/call-panel";
 import { PageEnd } from "@/components/page-end";
-import { SignHeading } from "@/components/sign";
+import { PageHeading } from "@/components/page-heading";
 import { telHref } from "@/lib/phone";
 import { keyPhones, otherPhones } from "@/lib/site";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PhoneNumbersPage() {
   return (
     <>
-      <SignHeading icon="phone" title="Phone numbers" />
+      <PageHeading title="Phone numbers" />
       <p className="lead">
         In an emergency, ring <a href="tel:999">999</a>.
       </p>

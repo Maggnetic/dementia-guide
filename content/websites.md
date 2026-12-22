@@ -1,7 +1,6 @@
 ---
 title: Useful websites
 description: National organisations you can trust.
-icon: websites
 ---
 
 ## NHS

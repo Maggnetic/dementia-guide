@@ -1,7 +1,6 @@
 ---
 title: About this guide
 description: Who wrote it, and how to tell us something needs changing.
-icon: about
 ---
 
 This guide was compiled by Robert Maggs, to help families who are going through what his own family went through.

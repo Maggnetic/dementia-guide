@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactText } from "@/components/contact-text";
 import { PageEnd } from "@/components/page-end";
 import { Prose } from "@/components/prose";
-import { SignHeading } from "@/components/sign";
+import { PageHeading } from "@/components/page-heading";
 import { areas } from "@/lib/groups";
 
 export const dynamicParams = false;
@@ -39,12 +38,10 @@ export default async function AreaPage({
 
   return (
     <>
-      <SignHeading icon="groups" title={`Local groups: ${area.name}`} />
-      <p>
-        <Link href="/groups" className="big-link">
-          Back to all areas
-        </Link>
-      </p>
+      <PageHeading
+        title={`Local groups in ${area.name}`}
+        parents={[{ href: "/groups", title: "Local groups" }]}
+      />
       <p className="lead">
         {area.groups.length > 0 ? (
           <strong>

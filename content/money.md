@@ -1,7 +1,6 @@
 ---
 title: Money and benefits
 description: Attendance Allowance, Council Tax reductions and other money you may be owed.
-icon: money
 ---
 
 ## Attendance Allowance

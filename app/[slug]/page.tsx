@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FirstStepsList } from "@/components/first-steps-list";
 import { PageEnd } from "@/components/page-end";
 import { Prose } from "@/components/prose";
-import { SignHeading } from "@/components/sign";
+import { PageHeading } from "@/components/page-heading";
 import { contentSlugs, getPage, getSections } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -24,11 +24,7 @@ export default async function TopicPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <article>
-      <SignHeading
-        icon={page.icon}
-        title={page.title}
-        description={page.description}
-      />
+      <PageHeading title={page.title} description={page.description} />
       {page.slug === "first-steps" ? (
         <FirstStepsList />
       ) : (
