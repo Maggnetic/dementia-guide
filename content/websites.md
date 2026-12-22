@@ -1,6 +1,6 @@
 ---
 title: Useful websites
-description: National organisations you can trust.
+description: National websites that Robert Maggs has found useful.
 icon: websites
 ---
 

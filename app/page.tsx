@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <h1 className="home-title">
-        Help for people living with dementia, and their carers, in Warwickshire
+        Support for people living with dementia and their carers in Warwickshire
       </h1>
 
       <section aria-labelledby="start" className="mt-8">

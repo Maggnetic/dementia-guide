@@ -51,9 +51,10 @@ export default async function AreaPage({
             Ring before your first visit. Times and places can change.
           </strong>
         ) : (
-          `We have not listed groups in ${area.name} yet. The council’s website has them all.`
+          `This guide does not list groups in ${area.name} yet. You can look for them on the council’s website.`
         )}
       </p>
+      {area.intro && <p className="mb-6">{area.intro}</p>}
 
       {area.groups.map((group) => (
         <section key={group.name} className="group">
@@ -95,7 +96,7 @@ export default async function AreaPage({
           {area.directoryUrl && (
             <p className="mt-4">
               <a href={area.directoryUrl} className="big-link">
-                See every group in this area on the council’s website
+                See groups in this area on the council’s website
               </a>
             </p>
           )}

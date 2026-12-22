@@ -4,7 +4,7 @@ description: Who wrote it, and how to tell us something needs changing.
 icon: about
 ---
 
-This guide was compiled by Robert Maggs, to help families who are going through what his own family went through.
+This guide was compiled by Robert Maggs, to help families who are going through what his own family went through. It lists things he has found useful. Being listed here is not a guarantee of any group, service or website.
 
 It is general information, not legal or financial advice. Groups, phone numbers and benefit rates change, so please check before relying on them.
 
@@ -23,6 +23,6 @@ The December 2026 update added south Warwickshire and brought benefit rates and 
 - Use the **Text size** buttons at the top of every page to make the words bigger.
 - Press a phone number to ring it, if you are using a mobile phone.
 - Every page can be printed. Use the **Print this page** button near the bottom.
-- You can use the whole website with a keyboard or a screen reader.
+- The website is designed to work with a keyboard or a screen reader.
 
 If any part of this website is hard to use, please email rob@robmaggs.net and tell us.
