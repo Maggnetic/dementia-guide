@@ -1,0 +1,3 @@
+# Managed by @maggnetic/dev-tooling (mg-sync). Do not edit; run: pnpm exec mg-sync write
+* text=auto eol=lf
+pnpm-lock.yaml -diff linguist-generated
