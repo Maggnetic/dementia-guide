@@ -1,0 +1,110 @@
+# Tests the site Vercel has just built, on phones, tablets and computers.
+#
+# Vercel starts this when a build is ready. GitHub always takes this file from
+# `main` for that event, so a change here does nothing until it is merged, and
+# the result has to be put on the tested commit by hand (the `report` job).
+name: Browsers
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch: # tests the live site
+
+permissions: {}
+
+concurrency:
+  group: browsers-${{ github.event.client_payload.git.ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  LIVE_SITE: https://dementia-guide.vercel.app
+  SHA: ${{ github.event.client_payload.git.sha || github.sha }}
+
+jobs:
+  start:
+    name: Mark as running
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    steps:
+      - name: Show the result on the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: pending
+          DESCRIPTION: Testing on phones, tablets and computers
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f context=Browsers -f state="$STATE" -f description="$DESCRIPTION" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  test:
+    name: ${{ matrix.device }}
+    needs: start
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # the pass that opens Vercel's private previews
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Safari's engine is closest to the real thing on a Mac.
+          - { device: iphone, os: macos-latest, install: webkit }
+          - { device: iphone-small, os: macos-latest, install: webkit }
+          - { device: ipad, os: macos-latest, install: webkit }
+          - { device: ipad-sideways, os: macos-latest, install: webkit }
+          - { device: safari, os: macos-latest, install: webkit }
+          - { device: android-phone, os: ubuntu-latest, install: chromium }
+          - { device: android-tablet, os: ubuntu-latest, install: chromium }
+          - { device: firefox, os: ubuntu-latest, install: firefox }
+          # Already on GitHub's machines, and kept up to date there.
+          - { device: chrome, os: ubuntu-latest }
+          - { device: edge, os: ubuntu-latest }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+          persist-credentials: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.install
+        run: pnpm exec playwright install --with-deps ${{ matrix.install }}
+      - name: Test every page
+        env:
+          IS_PREVIEW: ${{ github.event.client_payload.environment == 'preview' }}
+          PREVIEW: ${{ github.event.client_payload.url }}
+        run: |
+          if [ "$IS_PREVIEW" = true ]; then
+            export BASE_URL="$PREVIEW" PROTECTED_PREVIEW=1
+          else
+            export BASE_URL="$LIVE_SITE"
+          fi
+          echo "Testing $BASE_URL"
+          pnpm test:e2e --project=${{ matrix.device }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.device }}
+          path: playwright-report
+          retention-days: 7
+
+  report:
+    name: Report
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    steps:
+      - name: Show the result on the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ needs.test.result == 'success' && 'success' || 'failure' }}
+          DESCRIPTION: ${{ needs.test.result == 'success' && 'Works on all 10 devices' || 'Did not pass on every device' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f context=Browsers -f state="$STATE" -f description="$DESCRIPTION" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
