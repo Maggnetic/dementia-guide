@@ -39,12 +39,12 @@ export default async function AreaPage({
 
   return (
     <>
-      <p className="mb-4">
+      <SignHeading icon="groups" title={`Local groups: ${area.name}`} />
+      <p>
         <Link href="/groups" className="big-link">
           Back to all areas
         </Link>
       </p>
-      <SignHeading icon="groups" title={`Local groups: ${area.name}`} />
       <p className="lead">
         {area.groups.length > 0 ? (
           <strong>
@@ -57,11 +57,11 @@ export default async function AreaPage({
 
       {area.groups.map((group) => (
         <section key={group.name} className="group">
-          <h2 className="text-xl font-bold">{group.name}</h2>
+          <h2 className="group-name">{group.name}</h2>
           <p>{group.what}</p>
           <dl>
             <dt>When</dt>
-            <dd>{group.when}</dd>
+            <dd className="font-bold">{group.when}</dd>
             <dt>Where</dt>
             <dd>{keepPostcodeTogether(group.where)}</dd>
             {group.cost && (

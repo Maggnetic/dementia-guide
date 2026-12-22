@@ -15,14 +15,17 @@ export const metadata: Metadata = {
 export default function GroupsPage() {
   return (
     <>
-      <SignHeading icon={page.icon} title={page.title} />
-      <p className="lead">{page.description}</p>
+      <SignHeading
+        icon={page.icon}
+        title={page.title}
+        description={page.description}
+      />
       <h2 className="section-title">Where do you live?</h2>
       <ul role="list" className="area-list">
         {areas.map((area) => (
           <li key={area.slug}>
             <Link href={`/groups/${area.slug}`} className="area-link">
-              <span className="text-xl font-bold underline">{area.name}</span>
+              <span className="area-name">{area.name}</span>
               {area.covers && <span>{area.covers}</span>}
             </Link>
           </li>

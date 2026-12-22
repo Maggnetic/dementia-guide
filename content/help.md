@@ -1,7 +1,7 @@
 ---
 title: Help and advice
 description: People you can talk to, starting with the free Dementia Connect phone line.
-icon: phone
+icon: talk
 ---
 
 ## Dementia Connect

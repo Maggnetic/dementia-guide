@@ -24,8 +24,11 @@ export default async function TopicPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <article>
-      <SignHeading icon={page.icon} title={page.title} />
-      <p className="lead">{page.description}</p>
+      <SignHeading
+        icon={page.icon}
+        title={page.title}
+        description={page.description}
+      />
       {page.slug === "first-steps" ? (
         <FirstStepsList />
       ) : (

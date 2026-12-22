@@ -22,8 +22,11 @@ The site asks search engines to stay away until `allowSearchEngines` in
 The readers are mostly older, and some have dementia.
 
 - Everything is at most two presses from the home page. No menus that hide.
-- The yellow sign pressed on the home page is the same sign at the top of the
-  page it leads to.
+- Each topic has its own front door. The door pressed on the home page is the
+  same door, with the same colour, picture and words, at the top of the page it
+  leads to. Colour never carries the meaning alone.
+- To add a door, add a line to `doors` in `components/sign.tsx`. Make it lighter
+  or darker than its neighbours, not only a different colour.
 - No tables: they do not fit phones or large text. Use short lists.
 - Say "ring", not "contact". Start links with what they do.
 - Sizes are in `rem`, so the text size buttons scale the whole page.

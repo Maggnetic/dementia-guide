@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
+import { SignLink } from "@/components/sign";
 import { getPage } from "@/lib/content";
 import { lastChecked, topicSlugs } from "@/lib/site";
 
@@ -11,18 +12,28 @@ export function PageEnd({ slug }: { slug: string }) {
 
   return (
     <div className="page-end">
-      <p>Information last checked in {lastChecked}.</p>
-      <nav aria-label="Where to go next" className="flex flex-wrap gap-4">
+      <nav aria-label="Where to go next">
         {next && (
-          <Link href={`/${next.slug}`} className="button button-main">
-            Next: {next.title}
-          </Link>
+          <>
+            <h2 className="section-title">Next topic</h2>
+            <div className="street">
+              <SignLink
+                href={`/${next.slug}`}
+                icon={next.icon}
+                title={next.title}
+                description={next.description}
+              />
+            </div>
+          </>
         )}
-        <Link href="/" className="button">
-          See all topics
-        </Link>
-        <PrintButton />
+        <div className="flex flex-wrap gap-4">
+          <Link href="/" className="button button-main">
+            See all topics
+          </Link>
+          <PrintButton />
+        </div>
       </nav>
+      <p>Information last checked in {lastChecked}.</p>
     </div>
   );
 }

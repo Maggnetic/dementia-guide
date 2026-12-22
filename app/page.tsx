@@ -12,7 +12,7 @@ export default function HomePage() {
         Help for people living with dementia, and their carers, in Warwickshire
       </h1>
 
-      <section aria-labelledby="start" className="mt-8">
+      <section aria-labelledby="start" className="start">
         <h2 id="start" className="section-title">
           Just had a diagnosis? Start here
         </h2>
@@ -28,7 +28,7 @@ export default function HomePage() {
         <h2 id="talk" className="section-title">
           Want to talk to someone?
         </h2>
-        <div className="sign-grid">
+        <div className="call-grid">
           {keyPhones.map((entry) => (
             <CallPanel key={entry.number} entry={entry} heading="h3" />
           ))}
@@ -39,9 +39,9 @@ export default function HomePage() {
         <h2 id="topics" className="section-title">
           Choose a topic
         </h2>
-        <ul role="list" className="sign-grid">
+        <ul role="list" className="street">
           {topics.map((topic) => (
-            <li key={topic.slug} className="grid grid-cols-1">
+            <li key={topic.slug}>
               <SignLink
                 href={`/${topic.slug}`}
                 icon={topic.icon}

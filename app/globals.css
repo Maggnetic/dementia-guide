@@ -3,7 +3,6 @@
 :root {
   --ink: #14203c;
   --sign: #ffd23f;
-  --sign-press: #ffe07a;
   --paper: #ffffff;
   --panel: #eef2f8;
   --link: #0b3f9c;
@@ -95,7 +94,9 @@
     text-decoration: none;
     padding-block: 0.4rem;
   }
-  .site-nav,
+  .site-nav {
+    background: var(--panel);
+  }
   .site-footer {
     background: var(--ink);
     color: var(--paper);
@@ -107,9 +108,7 @@
     font-weight: 700;
     padding-block: 0.6rem;
   }
-  .site-nav :focus-visible,
-  .site-footer :focus-visible,
-  .call-panel :focus-visible {
+  .site-footer :focus-visible {
     outline-color: var(--sign);
   }
 
@@ -149,8 +148,9 @@
 
   /* Titles */
   .home-title {
-    font-size: min(clamp(1.6rem, 1.2rem + 2vw, 2.25rem), 11vw);
+    font-size: min(clamp(1.6rem, 1.1rem + 2.6vw, 2.6rem), 11vw);
     font-weight: 700;
+    line-height: 1.2;
   }
   .section-title {
     font-size: 1.4rem;
@@ -162,65 +162,126 @@
     margin-block: 1.25rem 2rem;
   }
 
-  /* Signs: the one loud thing on the page */
-  .sign-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  }
+  /* Front doors: the one loud thing on the page */
   .sign {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    background: var(--sign);
+    /* When large text leaves no room beside the door, the words go above it,
+       so the door still stands on the pavement. */
+    flex-wrap: wrap-reverse;
+    align-items: end;
+    column-gap: min(1.25rem, 4vw);
     color: var(--ink);
-    border: 3px solid var(--ink);
-    border-radius: 0.4rem;
-    padding: 1rem;
+  }
+  .door {
+    flex: none;
+    width: min(5.25rem, 24vw);
+    height: auto;
+  }
+  .sign-words {
+    align-self: center;
+    flex: 1 1 6.5rem;
+    min-width: 0;
+    padding-block: 0.75rem;
+  }
+  .sign-title {
+    display: block;
+    font-size: min(1.4rem, 11vw);
+    font-weight: 700;
+    line-height: 1.25;
   }
   .sign-link {
+    height: 100%;
     text-decoration: none;
-  }
-  .sign-link:hover {
-    background: var(--sign-press);
   }
   .sign-link .sign-title {
     text-decoration: underline;
     text-decoration-thickness: 0.09em;
   }
-  .sign-picture {
-    flex: none;
-    width: min(3rem, 16vw);
-    height: min(3rem, 16vw);
+  .sign-link:hover .sign-title {
+    text-decoration-thickness: 0.18em;
   }
-  .sign-title {
-    display: block;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.25;
-    min-width: 0;
+
+  /* The doors stand on a pavement that runs the width of the street. */
+  .street {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    row-gap: 1.75rem;
+    margin-bottom: 2rem;
   }
-  h1.sign-title {
-    font-size: min(clamp(1.5rem, 1.1rem + 2vw, 2rem), 10vw);
+  .street > * {
+    border-bottom: 5px solid var(--ink);
+    padding-right: min(1rem, 2vw);
+  }
+
+  .start {
+    background: var(--sign);
+    margin-top: 2rem;
+    padding: min(1.25rem, 5vw) min(1.5rem, 5vw) 0;
+    border-bottom: 5px solid var(--ink);
+  }
+
+  /* The top of a page: a wall painted to match its door, edge to edge. */
+  .sign-heading {
+    background: var(--paint);
+    box-shadow: 0 0 0 100vmax var(--paint);
+    clip-path: inset(0 -100vmax);
+    color: var(--paint-text);
+    margin-top: -2rem;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+  }
+  .sign-heading .door {
+    width: min(6.5rem, 24vw);
+  }
+  .sign-heading .sign-title {
+    font-size: min(clamp(1.5rem, 1.1rem + 2vw, 2.25rem), 11vw);
+  }
+  .sign-heading p {
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
   }
 
   /* Phone numbers */
+  .call-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
   .call-panel {
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 0.4rem;
-    padding: 1.25rem;
+    background: var(--panel);
+    container-type: inline-size;
+    padding: min(1.25rem, 5vw);
   }
   .call-name {
     font-size: min(1.25rem, 8vw);
     font-weight: 700;
+    line-height: 1.25;
   }
   .call-number {
-    color: var(--sign);
-    display: inline-block;
+    background: var(--ink);
+    border-radius: 0.3rem;
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     /* Never wider than the narrowest phone, even at the largest text size. */
-    font-size: min(1.8rem, 8.5vw);
+    font-size: min(1.6rem, 7.5vw);
     line-height: 1.4;
+    padding: 0.4rem min(1rem, 3vw);
+  }
+  .call-panel li + li {
+    margin-top: 0.35rem;
+  }
+  .call-icon {
+    display: none;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  @container (min-width: 13rem) {
+    .call-icon {
+      display: block;
+    }
   }
   .phone-list > li {
     display: flex;
@@ -235,7 +296,7 @@
   /* Topic pages */
   .on-this-page {
     background: var(--panel);
-    border-radius: 0.4rem;
+    max-width: 38rem;
     padding: 1rem 1.25rem;
     margin-bottom: 2.5rem;
   }
@@ -279,10 +340,35 @@
     margin-top: 0.7rem;
   }
 
+  /* Numbered like the houses in a street. */
   .step {
+    border-top: 3px solid var(--ink);
+    max-width: 38rem;
+    padding-top: 1.25rem;
+  }
+  .step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+  .step-number {
+    background: var(--sign);
     border: 3px solid var(--ink);
-    border-radius: 0.4rem;
-    padding: 1.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .step-title {
+    flex: 1 1 6rem;
+    font-size: min(1.4rem, 11vw);
+    font-weight: 700;
   }
   .step:last-child {
     margin-bottom: 3rem;
@@ -298,13 +384,28 @@
     padding-right: 1rem;
   }
   .step-tick input {
-    accent-color: var(--ink);
-    width: 1.7rem;
-    height: 1.7rem;
+    appearance: none;
+    background: var(--paper) center / 80% no-repeat;
+    border: 3px solid var(--ink);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .step-tick input:checked {
+    background-color: var(--sign);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 11 5 5 9-12' fill='none' stroke='%2314203c' stroke-width='3.5'/%3E%3C/svg%3E");
+  }
+  @media (forced-colors: active) {
+    .step-tick input {
+      appearance: auto;
+    }
   }
 
   /* Local groups */
   .area-list {
+    max-width: 38rem;
     border-bottom: 2px solid var(--ink);
   }
   .area-link {
@@ -312,6 +413,16 @@
     display: grid;
     padding-block: 0.9rem;
     text-decoration: none;
+  }
+  .area-name,
+  .group-name {
+    font-size: min(1.3rem, 9vw);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .area-name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
   }
   .area-link:hover {
     background: var(--panel);
@@ -346,11 +457,11 @@
   }
 
   .page-end {
-    border-top: 3px solid var(--ink);
     display: grid;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+    max-width: 38rem;
   }
 }
 
@@ -379,8 +490,15 @@
     color: inherit;
     border: 2px solid;
   }
+  .sign-heading,
   .call-number {
+    background: none;
+    box-shadow: none;
     color: inherit;
+  }
+  .sign-heading {
+    border-bottom: 5px solid;
+    margin-top: 0;
   }
   .group,
   .step,

@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </nav>
         </header>
-        <main id="main" tabIndex={-1} className="wrap py-8 sm:py-10">
+        <main id="main" tabIndex={-1} className="wrap py-8">
           {children}
         </main>
         <footer className="site-footer">

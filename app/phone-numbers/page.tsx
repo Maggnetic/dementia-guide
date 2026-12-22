@@ -18,7 +18,7 @@ export default function PhoneNumbersPage() {
         In an emergency, ring <a href="tel:999">999</a>.
       </p>
       <h2 className="section-title">Keep these two by the phone</h2>
-      <div className="sign-grid">
+      <div className="call-grid">
         {keyPhones.map((entry) => (
           <CallPanel key={entry.number} entry={entry} heading="h3" />
         ))}
