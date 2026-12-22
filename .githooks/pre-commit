@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Stops keys and passwords being committed. CI runs the same scan.
+set -euo pipefail
+if command -v gitleaks >/dev/null; then
+  gitleaks git --staged --redact --no-banner
+else
+  echo "gitleaks is not installed, so this commit was not scanned for secrets." >&2
+fi

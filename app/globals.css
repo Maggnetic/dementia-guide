@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #14203c;
+  --sign: #ffd23f;
+  --sign-press: #ffe07a;
+  --paper: #ffffff;
+  --panel: #eef2f8;
+  --link: #0b3f9c;
+  color-scheme: light;
+}
+
+@theme inline {
+  /* Andika is made for people who find reading hard: 1, l and I all look
+     different, and the 0 in phone numbers has no line through it. */
+  --font-sans: "Andika", Verdana, sans-serif;
+}
+
+@layer base {
+  /* Everything is sized in rem, so the text size buttons scale the whole page. */
+  html {
+    font-size: 125%;
+    scroll-padding-top: 1rem;
+  }
+  html[data-text-size="large"] {
+    font-size: 150%;
+  }
+  html[data-text-size="largest"] {
+    font-size: 180%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    text-decoration-thickness: 0.2em;
+  }
+  a[href^="tel:"] {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  a[href^="mailto:"] {
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 10;
+    background: var(--paper);
+    padding: 0.75rem 1rem;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Header and footer */
+  .site-name {
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+  .site-nav,
+  .site-footer {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .site-nav a,
+  .site-footer a {
+    color: inherit;
+    display: inline-block;
+    font-weight: 700;
+    padding-block: 0.6rem;
+  }
+  .site-nav :focus-visible,
+  .site-footer :focus-visible,
+  .call-panel :focus-visible {
+    outline-color: var(--sign);
+  }
+
+  .size-button,
+  .button {
+    border: 2px solid var(--ink);
+    border-radius: 0.3rem;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .size-button {
+    min-height: 2.4rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .size-button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.8rem;
+    padding: 0.5rem 1.1rem;
+    text-decoration: none;
+  }
+  .button:hover,
+  .size-button:hover {
+    text-decoration: underline;
+  }
+  .button-main {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Titles */
+  .home-title {
+    font-size: min(clamp(1.6rem, 1.2rem + 2vw, 2.25rem), 11vw);
+    font-weight: 700;
+  }
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .lead {
+    font-size: 1.15rem;
+    margin-block: 1.25rem 2rem;
+  }
+
+  /* Signs: the one loud thing on the page */
+  .sign-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+  .sign {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--sign);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 0.4rem;
+    padding: 1rem;
+  }
+  .sign-link {
+    text-decoration: none;
+  }
+  .sign-link:hover {
+    background: var(--sign-press);
+  }
+  .sign-link .sign-title {
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+  }
+  .sign-picture {
+    flex: none;
+    width: min(3rem, 16vw);
+    height: min(3rem, 16vw);
+  }
+  .sign-title {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  h1.sign-title {
+    font-size: min(clamp(1.5rem, 1.1rem + 2vw, 2rem), 10vw);
+  }
+
+  /* Phone numbers */
+  .call-panel {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 0.4rem;
+    padding: 1.25rem;
+  }
+  .call-name {
+    font-size: min(1.25rem, 8vw);
+    font-weight: 700;
+  }
+  .call-number {
+    color: var(--sign);
+    display: inline-block;
+    /* Never wider than the narrowest phone, even at the largest text size. */
+    font-size: min(1.8rem, 8.5vw);
+    line-height: 1.4;
+  }
+  .phone-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    border-top: 2px solid var(--ink);
+    padding-block: 1rem;
+  }
+
+  /* Topic pages */
+  .on-this-page {
+    background: var(--panel);
+    border-radius: 0.4rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .on-this-page a,
+  .big-link {
+    display: inline-block;
+    font-weight: 700;
+    padding-block: 0.4rem;
+  }
+
+  .prose {
+    max-width: 38rem;
+  }
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+  .prose h2 {
+    border-top: 3px solid var(--ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+  }
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+  .prose h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 2rem;
+  }
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.3rem;
+  }
+  .prose ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .prose li + li {
+    margin-top: 0.7rem;
+  }
+
+  .step {
+    border: 3px solid var(--ink);
+    border-radius: 0.4rem;
+    padding: 1.25rem;
+  }
+  .step:last-child {
+    margin-bottom: 3rem;
+  }
+  .step-tick {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    min-height: 2.4rem;
+    padding-right: 1rem;
+  }
+  .step-tick input {
+    accent-color: var(--ink);
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  /* Local groups */
+  .area-list {
+    border-bottom: 2px solid var(--ink);
+  }
+  .area-link {
+    border-top: 2px solid var(--ink);
+    display: grid;
+    padding-block: 0.9rem;
+    text-decoration: none;
+  }
+  .area-link:hover {
+    background: var(--panel);
+  }
+  .group {
+    border-top: 3px solid var(--ink);
+    padding-block: 1.25rem;
+    max-width: 38rem;
+  }
+  .group > * + * {
+    margin-top: 0.75rem;
+  }
+  .group {
+    container-type: inline-size;
+  }
+  .group dd + dt {
+    margin-top: 0.5rem;
+  }
+  /* Side by side only when there is room at the chosen text size. */
+  @container (min-width: 18rem) {
+    .group dl {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 0.4rem 1rem;
+    }
+    .group dd + dt {
+      margin-top: 0;
+    }
+  }
+  .group dt {
+    font-weight: 700;
+  }
+
+  .page-end {
+    border-top: 3px solid var(--ink);
+    display: grid;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (scripting: none) {
+  .needs-script {
+    display: none !important;
+  }
+}
+
+@media print {
+  html,
+  html[data-text-size] {
+    font-size: 14pt;
+  }
+  .site-nav,
+  .site-footer nav,
+  .needs-script,
+  .on-this-page,
+  .page-end nav,
+  .skip-link {
+    display: none !important;
+  }
+  .site-footer,
+  .call-panel {
+    background: none;
+    color: inherit;
+    border: 2px solid;
+  }
+  .call-number {
+    color: inherit;
+  }
+  .group,
+  .step,
+  .call-panel,
+  .phone-list > li {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
