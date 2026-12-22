@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
 import { getPage } from "@/lib/content";
-import { lastChecked, topicSlugs } from "@/lib/site";
+import { lastUpdated, topicSlugs } from "@/lib/site";
 
 /** The same way onwards at the bottom of every page. */
 export function PageEnd({ slug }: { slug: string }) {
@@ -11,7 +11,10 @@ export function PageEnd({ slug }: { slug: string }) {
 
   return (
     <div className="page-end">
-      <p>Information last checked in {lastChecked}.</p>
+      <p>
+        This guide was last updated in {lastUpdated}. Details change, so please
+        check before relying on them.
+      </p>
       <nav aria-label="Where to go next" className="flex flex-wrap gap-4">
         {next && (
           <Link href={`/${next.slug}`} className="button button-main">

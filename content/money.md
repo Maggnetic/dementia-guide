@@ -1,6 +1,6 @@
 ---
 title: Money and benefits
-description: Attendance Allowance, Council Tax reductions and other money you may be owed.
+description: Attendance Allowance, Council Tax reduction, Carer’s Allowance and Pension Credit.
 icon: money
 ---
 

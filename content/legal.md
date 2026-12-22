@@ -45,6 +45,6 @@ Use the free official service: [make a Lasting Power of Attorney on GOV.UK](http
 - **Time:** registration can take several months, so start early.
 - **Help:** ring the Office of the Public Guardian on 0300 456 0300 or email customerservices@publicguardian.gov.uk
 
-### If it is too late to make one
+### If the person can no longer make one
 
-If the person can no longer make an LPA, the family has to apply to the Court of Protection to become a “deputy”. This is slower and more expensive.
+The family then has to apply to the Court of Protection to become a “deputy”. This is slower and more expensive.

@@ -7,7 +7,7 @@ import { keyPhones, otherPhones } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Phone numbers",
-  description: "The numbers in this guide, on one page you can print.",
+  description: "The main numbers in this guide, on one page you can print.",
 };
 
 export default function PhoneNumbersPage() {

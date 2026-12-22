@@ -25,11 +25,15 @@ export type Area = {
 const directory = "https://dementia.warwickshire.gov.uk";
 const record = (path: string) => `${directory}/directory-record/${path}`;
 
+const southIntro =
+  "These groups are taken from the council’s directory in December 2026. Some listings have not been updated by the organisers for a while.";
+
 export const areas: Area[] = [
   {
     slug: "nuneaton-and-bedworth",
     name: "Nuneaton and Bedworth",
     covers: "Including Bulkington",
+    intro: "Checked against the council’s directory in December 2026.",
     directoryUrl: `${directory}/locations/nuneaton-and-bedworth/`,
     groups: [
       {
@@ -151,6 +155,7 @@ Ring Age UK Coventry & Warwickshire on 024 7623 1999 to check what now runs in B
     slug: "warwick-and-leamington",
     name: "Warwick and Leamington Spa",
     covers: "Including Whitnash",
+    intro: southIntro,
     directoryUrl: `${directory}/locations/warwickshire-district/`,
     groups: [
       {
@@ -231,6 +236,7 @@ Ring Age UK Coventry & Warwickshire on 024 7623 1999 to check what now runs in B
   {
     slug: "kenilworth",
     name: "Kenilworth",
+    intro: southIntro,
     directoryUrl: `${directory}/locations/warwickshire-district/`,
     groups: [
       {
@@ -265,6 +271,7 @@ Ring Age UK Coventry & Warwickshire on 024 7623 1999 to check what now runs in B
     slug: "stratford",
     name: "Stratford-upon-Avon and district",
     covers: "Including Henley-in-Arden, Southam and Kineton",
+    intro: southIntro,
     directoryUrl: `${directory}/locations/stratford-district/`,
     groups: [
       {
