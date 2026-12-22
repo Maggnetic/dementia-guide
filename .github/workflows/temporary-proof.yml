@@ -1,0 +1,41 @@
+name: Temporary proof
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.device }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Safari's engine is closest to the real thing on a Mac.
+          - { device: iphone, os: macos-latest, install: webkit }
+          - { device: iphone-small, os: macos-latest, install: webkit }
+          - { device: ipad, os: macos-latest, install: webkit }
+          - { device: ipad-sideways, os: macos-latest, install: webkit }
+          - { device: safari, os: macos-latest, install: webkit }
+          - { device: android-phone, os: ubuntu-latest, install: chromium }
+          - { device: android-tablet, os: ubuntu-latest, install: chromium }
+          - { device: firefox, os: ubuntu-latest, install: firefox }
+          # Already on GitHub's machines, and kept up to date there.
+          - { device: chrome, os: ubuntu-latest }
+          - { device: edge, os: ubuntu-latest }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.install
+        run: pnpm exec playwright install --with-deps ${{ matrix.install }}
+      - run: pnpm build
+      - run: pnpm test:e2e --project=${{ matrix.device }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ matrix.device }}
+          path: playwright-report
+          retention-days: 7

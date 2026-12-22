@@ -35,8 +35,8 @@ The readers are mostly older, and some have dementia.
   say a group, service or website is trusted, checked or the best unless he does.
 - Say "ring", not "contact". Start links with what they do.
 - Sizes are in `rem`, so the text size buttons scale the whole page.
-- Colour contrast meets WCAG AAA. `pnpm test:e2e` checks every page, at the
-  normal and largest text size, on a desktop and on a 320px phone.
+- Colour contrast meets WCAG AAA, and anything to press is at least 44px each way.
+  The browser checks below test both on every page.
 
 These follow published advice for
 [people affected by dementia](https://www.alzheimers.org.uk/blog/how-design-website-someone-affected-dementia)
@@ -50,8 +50,32 @@ further) and for
 pnpm install
 pnpm dev
 pnpm lint && pnpm typecheck && pnpm format:check
-pnpm build && pnpm test:e2e   # tests run against the build
+pnpm build && pnpm test:e2e --project=chrome   # tests run against the build
 ```
+
+## Checks
+
+| When                          | What runs                            | Where                            |
+| ----------------------------- | ------------------------------------ | -------------------------------- |
+| Every push to a pull request  | Secret scan, lint, types, formatting | `.github/workflows/ci.yml`       |
+| Vercel finishes a preview     | Every page, on every device below    | `.github/workflows/browsers.yml` |
+| Vercel finishes the live site | The same, on the live site           | `.github/workflows/browsers.yml` |
+| Actions > Browsers > Run      | The same, on the live site           | `.github/workflows/browsers.yml` |
+
+- Phones: iPhone, the smallest iPhone (320px wide) and an Android phone.
+- Tablets: iPad upright and sideways, and an Android tablet.
+- Computers: Chrome, Edge, Firefox and Safari.
+
+Vercel builds the site, so GitHub never does. The results appear on the pull
+request as "Browsers". A failure keeps a report with screenshots for a week.
+
+The iPhone, iPad and Safari checks use WebKit, the engine inside Safari, on a
+Mac. The Android checks use Chrome's engine at that device's size. They catch
+most problems, but they are not the devices themselves.
+
+Previews are private. Vercel lets this repository's checks in through Deployment
+Protection > Trusted Sources in the Vercel project, so there is no password to
+keep.
 
 This repository is public. Never commit keys or passwords: gitleaks scans every
 commit where it is installed, and CI scans the whole history.

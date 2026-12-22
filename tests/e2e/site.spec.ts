@@ -1,15 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
-import { contentSlugs } from "../../lib/content";
-import { areas } from "../../lib/groups";
-
-const paths = [
-  "/",
-  "/groups",
-  "/phone-numbers",
-  ...contentSlugs.map((slug) => `/${slug}`),
-  ...areas.map((area) => `/groups/${area.slug}`),
-];
+import { expect, paths, test } from "./fixtures";
 
 for (const path of paths) {
   test(`${path} is accessible, including at the largest text size`, async ({
