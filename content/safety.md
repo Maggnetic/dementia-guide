@@ -1,6 +1,6 @@
 ---
 title: Staying safe
-description: What to do if someone goes missing, personal alarms, and safe banking.
+description: What to do if someone goes missing, personal alarms, and banking.
 ---
 
 ## The Herbert Protocol

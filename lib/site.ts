@@ -1,6 +1,6 @@
 /** Working name. Change it here and it changes everywhere. */
 export const siteName = "Warwickshire Dementia Guide";
-export const lastChecked = "December 2026";
+export const lastUpdated = "December 2026";
 
 /** Turn on when the guide is ready to be found on Google. */
 export const allowSearchEngines = false;

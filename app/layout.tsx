@@ -11,7 +11,7 @@ import { allowSearchEngines, siteName } from "@/lib/site";
 export const metadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
   description:
-    "Plain, practical help for people living with dementia and their carers in Warwickshire.",
+    "Support for people living with dementia and their carers in Warwickshire. Compiled by Robert Maggs.",
   robots: { index: allowSearchEngines, follow: allowSearchEngines },
 };
 
@@ -51,8 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/about">About this guide</Link>
             </nav>
             <p>
-              Compiled by Robert Maggs. This is general information, not legal
-              or financial advice.
+              Compiled by Robert Maggs, from things he has found useful. Being
+              listed here is not a guarantee of any group, service or website.
+              This is general information, not legal or financial advice.
             </p>
           </div>
         </footer>

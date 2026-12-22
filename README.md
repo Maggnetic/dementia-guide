@@ -12,7 +12,7 @@ changes. Phone numbers and email addresses become links by themselves.
 | ------------------------------------------------ | -------------------- |
 | A topic page                                     | `content/<topic>.md` |
 | Local groups                                     | `lib/groups.ts`      |
-| The site name, key phone numbers, "checked" date | `lib/site.ts`        |
+| The site name, key phone numbers, "updated" date | `lib/site.ts`        |
 
 The site asks search engines to stay away until `allowSearchEngines` in
 `lib/site.ts` is set to `true`.
@@ -31,6 +31,8 @@ The readers are mostly older, and some have dementia.
 - Avoid blue for links and buttons: older eyes find it harder to pick out.
 - The font must have a plain 0, and a 1, l and I that all look different.
 - No tables: they do not fit phones or large text. Use short lists.
+- Keep to Robert's own wording. The guide lists things he has found useful: never
+  say a group, service or website is trusted, checked or the best unless he does.
 - Say "ring", not "contact". Start links with what they do.
 - Sizes are in `rem`, so the text size buttons scale the whole page.
 - Colour contrast meets WCAG AAA. `pnpm test:e2e` checks every page, at the

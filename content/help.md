@@ -45,6 +45,8 @@ Since 1 April 2025, Warwickshire County Council has had a framework of approved 
 
 ## The council’s dementia website
 
-Warwickshire County Council’s [Living Well with Dementia website](https://www.warwickshire.gov.uk/dementia) lists every dementia group, café, choir and day service in the county. We link to the right part of it from each of our [local groups pages](/groups).
+Warwickshire County Council’s [Living Well with Dementia website](https://www.warwickshire.gov.uk/dementia) lists every dementia group, café, choir and day service in the county. Each of the [local groups pages](/groups) links to the part for that area.
+
+Groups change often, so check the website or ring the group before going along.
 
 You can also ring the Shire Hall switchboard on 01926 410410.
