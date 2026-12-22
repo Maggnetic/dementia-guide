@@ -87,3 +87,27 @@ test("ticks on the first steps are remembered", async ({ page }) => {
   await page.reload();
   await expect(page.getByLabel("Done: Make or update a will")).toBeChecked();
 });
+
+test("the page says where you are", async ({ page }) => {
+  await page.goto("/groups/rugby");
+  const trail = page.getByRole("navigation", { name: "Breadcrumb" });
+  await trail.getByRole("link", { name: "Local groups" }).click();
+  await expect(page.locator("h1")).toHaveText("Local groups");
+
+  const main = page.getByRole("navigation", { name: "Main" });
+  await main.getByRole("link", { name: "Phone numbers" }).click();
+  await expect(main.locator('[aria-current="page"]')).toHaveText(
+    "Phone numbers",
+  );
+});
+
+test("phone numbers can be read when printed", async ({ page }) => {
+  await page.goto("/phone-numbers");
+  await page.emulateMedia({ media: "print" });
+  const ink = await page
+    .locator("body")
+    .evaluate((body) => getComputedStyle(body).color);
+  for (const number of await page.locator(".call-number").all()) {
+    await expect(number).toHaveCSS("color", ink);
+  }
+});

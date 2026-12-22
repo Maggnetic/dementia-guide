@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #14203c;
-  --sign: #ffd23f;
-  --sign-press: #ffe07a;
+  --ink: #1f1a24;
+  /* Plum: red enough to stay clear when older eyes dull blue and green. */
+  --plum: #4b1244;
+  --plum-tint: #f7eff5;
+  --yellow: #ffd84d;
   --paper: #ffffff;
-  --panel: #eef2f8;
-  --link: #0b3f9c;
+  --link: #86104f;
+  --visited: #4a4657;
+  --line: #8b7c88;
   color-scheme: light;
 }
 
 @theme inline {
-  /* Andika is made for people who find reading hard: 1, l and I all look
-     different, and the 0 in phone numbers has no line through it. */
-  --font-sans: "Andika", Verdana, sans-serif;
+  /* In Noto Sans 1, l and I all look different, and the 0 in phone numbers has
+     no line through it. */
+  --font-sans: "Noto Sans", Verdana, sans-serif;
 }
 
 @layer base {
@@ -31,7 +34,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    line-height: 1.55;
+    line-height: 1.6;
     overflow-wrap: break-word;
   }
   h1,
@@ -44,25 +47,39 @@
   a {
     color: var(--link);
     text-decoration: underline;
-    text-decoration-thickness: 0.1em;
-    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+  }
+  a:visited {
+    color: var(--visited);
   }
   a:hover {
-    text-decoration-thickness: 0.2em;
+    text-decoration-thickness: 0.18em;
   }
   a[href^="tel:"] {
     font-weight: 700;
     white-space: nowrap;
   }
+  a[href^="tel:"]:visited {
+    color: var(--link);
+  }
   a[href^="mailto:"] {
     overflow-wrap: anywhere;
   }
+  /* Two rings, so one of them shows on any background. */
   :focus-visible {
     outline: 4px solid var(--ink);
-    outline-offset: 3px;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--yellow);
   }
   main:focus {
     outline: none;
+    box-shadow: none;
+  }
+  /* After a jump down the page, marks the place it landed. */
+  :target:is(h2, h3, h4) {
+    background: var(--yellow);
+    box-shadow: 0 0 0 0.4rem var(--yellow);
   }
 }
 
@@ -71,7 +88,7 @@
     width: 100%;
     max-width: 52rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: min(1rem, 5vw);
   }
 
   .skip-link {
@@ -87,38 +104,70 @@
   }
 
   /* Header and footer */
-  .site-name {
-    color: var(--ink);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
-    padding-block: 0.4rem;
-  }
-  .site-nav,
+  .site-header,
   .site-footer {
-    background: var(--ink);
+    background: var(--plum);
     color: var(--paper);
   }
-  .site-nav a,
+  .site-header a,
   .site-footer a {
     color: inherit;
-    display: inline-block;
     font-weight: 700;
+  }
+  .site-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1rem;
+  }
+  .site-name {
+    font-size: min(1.25rem, 8vw);
+    line-height: 1.25;
+    padding-block: 0.4rem;
+    text-decoration: none;
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .site-nav a {
+    border: 2px solid var(--paper);
+    border-bottom: 0;
+    border-radius: 0.3rem 0.3rem 0 0;
+    padding: 0.5rem min(1rem, 4vw);
+  }
+  /* The tab for this page joins on to the page. */
+  .site-nav a[aria-current] {
+    background: var(--paper);
+    color: var(--plum);
+    text-decoration: none;
+  }
+  .site-footer a {
+    display: inline-block;
     padding-block: 0.6rem;
   }
-  .site-nav :focus-visible,
-  .site-footer :focus-visible,
-  .call-panel :focus-visible {
-    outline-color: var(--sign);
-  }
 
+  .text-size {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+  @media (max-width: 40rem) {
+    #text-size-label {
+      flex-basis: 100%;
+    }
+  }
   .size-button,
   .button {
-    border: 2px solid var(--ink);
+    border: 2px solid var(--plum);
     border-radius: 0.3rem;
     background: var(--paper);
-    color: var(--ink);
+    color: var(--plum);
     cursor: pointer;
     font-weight: 700;
     line-height: 1.25;
@@ -127,8 +176,9 @@
     min-height: 2.4rem;
     padding: 0.2rem 0.6rem;
   }
-  .size-button[aria-pressed="true"] {
-    background: var(--ink);
+  .size-button[aria-pressed="true"],
+  .button-main {
+    background: var(--plum);
     color: var(--paper);
   }
   .button {
@@ -142,85 +192,146 @@
   .size-button:hover {
     text-decoration: underline;
   }
-  .button-main {
-    background: var(--ink);
-    color: var(--paper);
-  }
 
   /* Titles */
-  .home-title {
-    font-size: min(clamp(1.6rem, 1.2rem + 2vw, 2.25rem), 11vw);
+  .page-title {
+    color: var(--plum);
+    font-size: min(clamp(1.7rem, 1.1rem + 2.6vw, 2.6rem), 10.5vw);
     font-weight: 700;
+    line-height: 1.2;
   }
   .section-title {
-    font-size: 1.4rem;
+    font-size: min(1.5rem, 10vw);
     font-weight: 700;
     margin-bottom: 1rem;
   }
   .lead {
-    font-size: 1.15rem;
-    margin-block: 1.25rem 2rem;
+    font-size: min(1.2rem, 9vw);
+    line-height: 1.5;
+    margin-block: 0.75rem 2rem;
+    max-width: 38rem;
+  }
+  .breadcrumb {
+    margin-bottom: 0.75rem;
+  }
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .breadcrumb li {
+    padding-block: 0.4rem;
+  }
+  .breadcrumb li + li::before {
+    content: "›" / "";
+    font-weight: 700;
+    padding-inline: 0.5rem;
+  }
+  .breadcrumb a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
   }
 
-  /* Signs: the one loud thing on the page */
-  .sign-grid {
+  /* Home page */
+  .start {
+    background: var(--yellow);
+    margin-top: 1.75rem;
+    padding: min(1.5rem, 5vw);
+  }
+  .start .section-title {
+    margin-bottom: 0.4rem;
+  }
+  .start-steps {
+    font-weight: 700;
+    list-style: decimal;
+    margin-block: 1rem 1.25rem;
+    padding-left: 1.5rem;
+  }
+  .start-steps li + li {
+    margin-top: 0.4rem;
+  }
+
+  /* Lists of pages, set out like the contents page of a book */
+  .topic-list {
+    border-bottom: 2px solid var(--line);
+  }
+  .topic-link {
+    border-top: 2px solid var(--line);
+    color: var(--ink);
+    display: grid;
+    gap: 0.15rem 2rem;
+    padding-block: 1.1rem;
+    text-decoration: none;
+  }
+  .topic-link:visited {
+    color: var(--ink);
+  }
+  .topic-title {
+    color: var(--link);
+    font-size: min(1.4rem, 9.5vw);
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+  }
+  .topic-link:visited .topic-title {
+    color: var(--visited);
+  }
+  .topic-link:hover {
+    background: var(--plum-tint);
+  }
+  .topic-link:hover .topic-title {
+    text-decoration-thickness: 0.18em;
+  }
+  @media (min-width: 60rem) {
+    .topic-link {
+      align-items: baseline;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  /* Phone numbers */
+  .call-grid {
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   }
-  .sign {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    background: var(--sign);
-    color: var(--ink);
-    border: 3px solid var(--ink);
-    border-radius: 0.4rem;
-    padding: 1rem;
-  }
-  .sign-link {
-    text-decoration: none;
-  }
-  .sign-link:hover {
-    background: var(--sign-press);
-  }
-  .sign-link .sign-title {
-    text-decoration: underline;
-    text-decoration-thickness: 0.09em;
-  }
-  .sign-picture {
-    flex: none;
-    width: min(3rem, 16vw);
-    height: min(3rem, 16vw);
-  }
-  .sign-title {
-    display: block;
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.25;
-    min-width: 0;
-  }
-  h1.sign-title {
-    font-size: min(clamp(1.5rem, 1.1rem + 2vw, 2rem), 10vw);
-  }
-
-  /* Phone numbers */
   .call-panel {
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 0.4rem;
-    padding: 1.25rem;
+    background: var(--plum-tint);
+    container-type: inline-size;
+    padding: min(1.25rem, 5vw);
+  }
+  .call-panel li + li {
+    margin-top: 0.35rem;
   }
   .call-name {
     font-size: min(1.25rem, 8vw);
     font-weight: 700;
+    line-height: 1.25;
   }
-  .call-number {
-    color: var(--sign);
-    display: inline-block;
+  .call-number,
+  .call-number:visited {
+    background: var(--plum);
+    border-radius: 0.3rem;
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     /* Never wider than the narrowest phone, even at the largest text size. */
-    font-size: min(1.8rem, 8.5vw);
+    font-size: min(1.6rem, 7.2vw);
     line-height: 1.4;
+    padding: 0.4rem min(1rem, 3vw);
+  }
+  .call-icon {
+    display: none;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  @container (min-width: 13rem) {
+    .call-icon {
+      display: block;
+    }
   }
   .phone-list > li {
     display: flex;
@@ -228,14 +339,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--line);
     padding-block: 1rem;
   }
 
   /* Topic pages */
   .on-this-page {
-    background: var(--panel);
-    border-radius: 0.4rem;
+    background: var(--plum-tint);
+    max-width: 38rem;
     padding: 1rem 1.25rem;
     margin-bottom: 2.5rem;
   }
@@ -252,12 +363,13 @@
   .prose > * + * {
     margin-top: 1rem;
   }
-  .prose h2 {
-    border-top: 3px solid var(--ink);
-    font-size: 1.5rem;
+  .prose h2,
+  .group-name {
+    font-size: min(1.5rem, 10vw);
     font-weight: 700;
-    margin-top: 3rem;
-    padding-top: 1.25rem;
+  }
+  .prose h2 {
+    margin-top: 3.5rem;
   }
   .prose > h2:first-child {
     margin-top: 0;
@@ -280,12 +392,35 @@
   }
 
   .step {
-    border: 3px solid var(--ink);
-    border-radius: 0.4rem;
-    padding: 1.25rem;
+    border-top: 2px solid var(--line);
+    max-width: 38rem;
+    padding-top: 1.25rem;
   }
   .step:last-child {
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
+  }
+  .step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+  .step-number {
+    background: var(--yellow);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .step-title {
+    flex: 1 1 6rem;
+    font-size: min(1.4rem, 10vw);
+    font-weight: 700;
   }
   .step-tick {
     cursor: pointer;
@@ -298,34 +433,37 @@
     padding-right: 1rem;
   }
   .step-tick input {
-    accent-color: var(--ink);
-    width: 1.7rem;
-    height: 1.7rem;
+    appearance: none;
+    background: var(--paper) center / 80% no-repeat;
+    border: 3px solid var(--ink);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .step-tick input:checked {
+    background-color: var(--yellow);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 11 5 5 9-12' fill='none' stroke='%231f1a24' stroke-width='3.5'/%3E%3C/svg%3E");
+  }
+  @media (forced-colors: active) {
+    .step-tick input {
+      appearance: auto;
+    }
   }
 
   /* Local groups */
-  .area-list {
-    border-bottom: 2px solid var(--ink);
-  }
-  .area-link {
-    border-top: 2px solid var(--ink);
-    display: grid;
-    padding-block: 0.9rem;
-    text-decoration: none;
-  }
-  .area-link:hover {
-    background: var(--panel);
-  }
   .group {
-    border-top: 3px solid var(--ink);
-    padding-block: 1.25rem;
+    border-top: 2px solid var(--line);
+    container-type: inline-size;
     max-width: 38rem;
+    padding-block: 1.5rem;
   }
   .group > * + * {
     margin-top: 0.75rem;
   }
-  .group {
-    container-type: inline-size;
+  .group dt {
+    font-weight: 700;
   }
   .group dd + dt {
     margin-top: 0.5rem;
@@ -341,16 +479,15 @@
       margin-top: 0;
     }
   }
-  .group dt {
-    font-weight: 700;
-  }
 
   .page-end {
-    border-top: 3px solid var(--ink);
     display: grid;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .page-end .topic-list {
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -370,17 +507,23 @@
   .needs-script,
   .on-this-page,
   .page-end nav,
+  .breadcrumb,
   .skip-link {
     display: none !important;
   }
+  .site-header,
   .site-footer,
-  .call-panel {
+  .call-panel,
+  .call-number {
     background: none;
     color: inherit;
+  }
+  .site-footer,
+  .call-panel {
     border: 2px solid;
   }
   .call-number {
-    color: inherit;
+    padding-inline: 0;
   }
   .group,
   .step,

@@ -1,7 +1,6 @@
 ---
 title: Four things to do first
 description: The steps families most often find out about too late.
-icon: checklist
 ---
 
 ## Also worth doing early

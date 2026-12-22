@@ -1,7 +1,6 @@
 ---
 title: Support for carers
 description: Help for you, if you look after someone with dementia.
-icon: carers
 ---
 
 Caring for someone who could not cope without you is hard. Carers are entitled to support in their own right.

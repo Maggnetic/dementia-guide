@@ -37,9 +37,9 @@ export function TextSize() {
     <div
       role="group"
       aria-labelledby="text-size-label"
-      className="needs-script flex flex-wrap items-center gap-2"
+      className="needs-script text-size"
     >
-      <span id="text-size-label" className="mr-1 w-full sm:w-auto">
+      <span id="text-size-label" className="mr-1">
         Text size
       </span>
       {sizes.map((size) => (

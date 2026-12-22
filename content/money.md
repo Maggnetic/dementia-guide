@@ -1,7 +1,6 @@
 ---
 title: Money and benefits
 description: Attendance Allowance, Council Tax reduction, Carer’s Allowance and Pension Credit.
-icon: money
 ---
 
 ## Attendance Allowance

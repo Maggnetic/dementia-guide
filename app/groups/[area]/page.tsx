@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactText } from "@/components/contact-text";
 import { PageEnd } from "@/components/page-end";
 import { Prose } from "@/components/prose";
-import { SignHeading } from "@/components/sign";
+import { PageHeading } from "@/components/page-heading";
 import { areas } from "@/lib/groups";
 
 export const dynamicParams = false;
@@ -39,12 +38,10 @@ export default async function AreaPage({
 
   return (
     <>
-      <p className="mb-4">
-        <Link href="/groups" className="big-link">
-          Back to all areas
-        </Link>
-      </p>
-      <SignHeading icon="groups" title={`Local groups: ${area.name}`} />
+      <PageHeading
+        title={`Local groups in ${area.name}`}
+        parents={[{ href: "/groups", title: "Local groups" }]}
+      />
       <p className="lead">
         {area.groups.length > 0 ? (
           <strong>
@@ -58,11 +55,11 @@ export default async function AreaPage({
 
       {area.groups.map((group) => (
         <section key={group.name} className="group">
-          <h2 className="text-xl font-bold">{group.name}</h2>
+          <h2 className="group-name">{group.name}</h2>
           <p>{group.what}</p>
           <dl>
             <dt>When</dt>
-            <dd>{group.when}</dd>
+            <dd className="font-bold">{group.when}</dd>
             <dt>Where</dt>
             <dd>{keepPostcodeTogether(group.where)}</dd>
             {group.cost && (

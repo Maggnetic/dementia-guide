@@ -52,9 +52,14 @@ export function FirstStepsList() {
         Tick each one when it is done. Your ticks are saved on this device only.
       </p>
       <ol role="list" className="grid gap-6">
-        {firstSteps.map((step) => (
+        {firstSteps.map((step, index) => (
           <li key={step.id} className="step">
-            <h2 className="text-xl font-bold">{step.title}</h2>
+            <div className="step-top">
+              <span aria-hidden="true" className="step-number">
+                {index + 1}
+              </span>
+              <h2 className="step-title">{step.title}</h2>
+            </div>
             <p className="my-2">{step.text}</p>
             <p>
               <Link href={step.href} className="big-link">

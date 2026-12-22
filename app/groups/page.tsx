@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageEnd } from "@/components/page-end";
-import { SignHeading } from "@/components/sign";
+import { PageHeading } from "@/components/page-heading";
+import { TopicLink } from "@/components/topic-link";
 import { getPage } from "@/lib/content";
 import { areas } from "@/lib/groups";
 
@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 export default function GroupsPage() {
   return (
     <>
-      <SignHeading icon={page.icon} title={page.title} />
-      <p className="lead">{page.description}</p>
+      <PageHeading title={page.title} description={page.description} />
       <h2 className="section-title">Where do you live?</h2>
-      <ul role="list" className="area-list">
+      <ul role="list" className="topic-list">
         {areas.map((area) => (
           <li key={area.slug}>
-            <Link href={`/groups/${area.slug}`} className="area-link">
-              <span className="text-xl font-bold underline">{area.name}</span>
-              {area.covers && <span>{area.covers}</span>}
-            </Link>
+            <TopicLink
+              href={`/groups/${area.slug}`}
+              title={area.name}
+              description={area.covers}
+            />
           </li>
         ))}
       </ul>
