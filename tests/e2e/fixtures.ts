@@ -62,9 +62,13 @@ export const test = base.extend<{ watchForTrouble: void }>({
           return route.abort();
         },
       );
-      context.on("weberror", (error) =>
-        trouble.push(`error on the page: ${error.error().message}`),
-      );
+      context.on("weberror", (error) => {
+        const { message } = error.error();
+        // Next.js fetches linked pages early. Leaving first cancels the fetch,
+        // which is harmless, but Safari's engine reports it as an error.
+        if (/\?_rsc=\S+ due to access control checks\.$/.test(message)) return;
+        trouble.push(`error on the page: ${message}`);
+      });
       context.on("response", (response) => {
         if (response.status() >= 400)
           trouble.push(`HTTP ${response.status()}: ${response.url()}`);

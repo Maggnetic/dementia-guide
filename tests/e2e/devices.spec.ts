@@ -59,7 +59,7 @@ for (const path of paths) {
 
 test("the text size buttons change the size of the words", async ({ page }) => {
   await page.goto("/money");
-  const words = page.locator("main p").first();
+  const words = page.locator(".prose p").first();
   const sizes: number[] = [];
   for (const size of ["Normal", "Large", "Largest"]) {
     await page.getByRole("button", { name: size, exact: true }).click();
